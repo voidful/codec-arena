@@ -1,184 +1,77 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vocos Decoder Examples</title>
-    <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th, td {
-            border: 1px solid black;
-            padding: 10px;
-            text-align: center;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-        .note {
-            margin-top: 20px;
-            font-size: 14px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Codec Arena · 語音 A/B 比較</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="codecs.js"></script>
+  <script defer src="arena.js"></script>
 </head>
 <body>
-    <h1>Vocos Decoder Examples</h1>
-    <table>
-        <thead>
-            <tr>
-                <th></th>
-                <th>original</th>
-                <th>encodec_24k</th>
-                <th>vocos</th>
-                <th>SpeechTokenizer</th>
-                <th>mimi</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>甘味人生</td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/hokkien_drama_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/hokkien_drama_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/hokkien_drama_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/hokkien_drama_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/hokkien_drama_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/hokkien_drama_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/hokkien_drama_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/hokkien_drama_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/hokkien_drama_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/hokkien_drama_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/hokkien_drama_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/hokkien_drama_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_hokkien_drama_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_hokkien_drama_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_hokkien_drama_sample-02.wav"></audio><br/>
-                </td>
-            </tr>
-            <tr>
-                <td>新聞</td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/taiwan_news_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/taiwan_news_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/taiwan_news_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/taiwan_news_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/taiwan_news_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/taiwan_news_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/taiwan_news_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/taiwan_news_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/taiwan_news_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/taiwan_news_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/taiwan_news_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/taiwan_news_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_taiwan_news_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_taiwan_news_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_taiwan_news_sample-02.wav"></audio><br/>
-                </td>
-            </tr>
-            <tr>
-                <td>男youtuber（阿滴英文）</td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/rayduenglish_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/rayduenglish_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/rayduenglish_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/rayduenglish_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/rayduenglish_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/rayduenglish_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/rayduenglish_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/rayduenglish_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/rayduenglish_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/rayduenglish_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/rayduenglish_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/rayduenglish_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_rayduenglish_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_rayduenglish_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_rayduenglish_sample-02.wav"></audio><br/>
-                </td>
-            </tr>
-            <tr>
-                <td>女youtuber（Hook）</td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/hook_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/hook_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/hook_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/hook_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/hook_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/hook_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/hook_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/hook_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/hook_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/hook_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/hook_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/hook_sample-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_hook_sample-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_hook_sample-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_hook_sample-02.wav"></audio><br/>
-                </td>
-            </tr>
-            <tr>
-                <td>Librispeech</td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/librispeech-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/librispeech-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/orig_audio/librispeech-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/librispeech-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/librispeech-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/encodec_resyn_audio/librispeech-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/librispeech-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/librispeech-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/vocos_resyn_audio/librispeech-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/librispeech-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/librispeech-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://storage.cloud.google.com/anthony-wang/audio/sptknr_resyn_audio/librispeech-02.wav"></audio><br/>
-                </td>
-                <td>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_librispeech-00.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_librispeech-01.wav"></audio><br/>
-                    <audio class="audio-button" controls src="https://github.com/voidful/codec-arena/raw/refs/heads/main/audio/audio_decoded_audio_librispeech-02.wav"></audio><br/>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <div class="note">All the sampling rates are set to 24k.</div>
+  <header>
+    <div class="brand"><span aria-hidden="true">▮▍▮</span> CODEC ARENA</div>
+    <button id="language" lang="en">English</button>
+  </header>
+  <main>
+    <h1 data-en="One clip, two conditions">同一段語音，兩種設定</h1>
+    <p class="intro" data-en="Start with one of 15 Mimi decodes. Extra codecs process that same decode in this browser. These are not independent encodes of the original.">內建 15 段 Mimi 解碼音訊。額外轉碼都從同一段 Mimi 結果開始，無法用來推論各模型直接編碼原音的優劣。</p>
+    <noscript>Please enable JavaScript to compare clips. 請啟用 JavaScript。</noscript>
+    <section class="picker" aria-labelledby="source-title">
+      <h2 id="source-title" data-en="01   Choose a clip">01　選擇語音</h2>
+      <div class="row">
+        <label><span data-en="Source">來源</span><select id="sample"></select></label>
+        <label><span data-en="Clip ID">片段編號</span><select id="clip">
+          <option>00</option><option>01</option><option>02</option>
+        </select></label>
+      </div>
+      <div class="detail"><strong id="selection"></strong><span>24 kHz · mono · PCM16</span></div>
+    </section>
+    <section aria-labelledby="pair-title">
+      <h2 id="pair-title" data-en="02   Pick two conditions">02　選擇兩種設定</h2>
+      <div class="pair">
+        <article class="lane a">
+          <label><span data-en="A   Condition">A　比較設定</span><select id="a"></select></label>
+          <p class="meta" id="info-a"></p>
+          <label class="local" id="upload-a" hidden><span id="expected-a"></span>
+            <input type="file" accept=".wav,audio/wav" id="file-a">
+          </label>
+          <canvas width="760" height="100" id="wave-a" aria-hidden="true" hidden></canvas>
+          <audio controls preload="metadata" id="audio-a" hidden></audio>
+        </article>
+        <article class="lane b">
+          <label><span data-en="B   Condition">B　比較設定</span><select id="b"></select></label>
+          <p class="meta" id="info-b"></p>
+          <label class="local" id="upload-b" hidden><span id="expected-b"></span>
+            <input type="file" accept=".wav,audio/wav" id="file-b">
+          </label>
+          <canvas width="760" height="100" id="wave-b" aria-hidden="true" hidden></canvas>
+          <audio controls preload="metadata" id="audio-b" hidden></audio>
+        </article>
+      </div>
+      <div class="bar">
+        <button id="prepare" class="dark" data-en="Prepare pair">準備比較</button>
+        <button id="play-a" class="a" disabled data-en="Play A">播放 A</button>
+        <button id="play-b" class="b" disabled data-en="Play B">播放 B</button>
+        <button id="stop" disabled data-en="Pause">暫停</button>
+        <button id="restart" disabled data-en="Rewind">回到開頭</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="log" aria-labelledby="log-title">
+      <h2 id="log-title" data-en="03   Record these settings">03　記下這組設定</h2>
+      <textarea id="snapshot" rows="5" readonly aria-labelledby="log-title"></textarea>
+      <div class="bar">
+        <button id="copy" data-en="Copy settings">複製設定</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+      <p data-en="The URL restores the clip and conditions only. Local files never leave your device and must be reselected.">網址只記住片段和兩種設定。本機檔案留在瀏覽器，重開時需重新選取。</p>
+    </section>
+    <details>
+      <summary data-en="Where are original, EnCodec, Vocos and SpeechTokenizer?">要比較 original、EnCodec、Vocos 或 SpeechTokenizer？</summary>
+      <p data-en="The old cloud links are unavailable anonymously. Select a local condition and supply the corresponding clip from that condition’s folder. Use a mono 24 kHz PCM16 WAV, max 4 MiB. A matching name does not prove alignment or model identity.">舊雲端連結無法匿名存取。選「本機檔」的條件後，從對應資料夾挑出同編號檔案。請用 24 kHz 單聲道 PCM16 WAV，最大 4 MiB。檔名相符也請自行核對內容、模型和時間對齊。</p>
+    </details>
+    <footer><a href="https://github.com/voidful/codec-arena#readme" data-en="Methods and source notes ↗">方法與來源說明 ↗</a></footer>
+  </main>
 </body>
 </html>
