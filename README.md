@@ -4,6 +4,8 @@
 
 選一段語音、兩種不同設定，按「準備比較」，再用「播放 A」和「播放 B」在相同時間點切換。網址可以重開這組設定，也可以先複製文字記錄。內建音檔來自 Mimi 解碼結果。若要比較其他模型直接處理原音的結果，請準備相同片段的對應 WAV。
 
+[Page source](index.html) · [Codec list](codecs.js) · [Comparison logic](arena.js) · [Tests](tests)
+
 ## Two ways to compare
 
 - **Built in** · Choose a source and clip 00–02. Compare the bundled Mimi decode with a second pass through another codec, or compare two second passes. With the defaults, both A and B start from the same decoded samples.
